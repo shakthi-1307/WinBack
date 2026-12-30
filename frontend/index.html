@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WinBack</title>
+  <meta name="description" content="WinBack finds out why a payment failed, asks the customer, and tries again on the right day." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fff'/%3E%3Crect width='32' height='9' fill='%23b92b27'/%3E%3Cpath d='M9 20l5 5 9-11' fill='none' stroke='%231c6b48' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles/base/fonts.css" />
+  <link rel="stylesheet" href="/styles/base/colors_and_sizes.css" />
+  <link rel="stylesheet" href="/styles/base/page_layout.css" />
+  <link rel="stylesheet" href="/styles/components/buttons.css" />
+  <link rel="stylesheet" href="/styles/components/page_header.css" />
+  <link rel="stylesheet" href="/styles/components/welcome_guide.css" />
+  <link rel="stylesheet" href="/styles/components/payment_list.css" />
+  <link rel="stylesheet" href="/styles/components/payment_plan.css" />
+  <link rel="stylesheet" href="/styles/components/plan_calendar.css" />
+  <link rel="stylesheet" href="/styles/components/customer_chat.css" />
+  <link rel="stylesheet" href="/styles/components/safety_rules.css" />
+  <link rel="stylesheet" href="/styles/components/results.css" />
+</head>
+<body>
+  <a class="skip-link" href="#page">Skip to the payments</a>
+  <header id="page-header" class="page-header"></header>
+  <p id="announcement" class="announcement" role="status"></p>
+  <div id="problem" class="problem" role="alert"></div>
+  <main id="page" tabindex="-1"></main>
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

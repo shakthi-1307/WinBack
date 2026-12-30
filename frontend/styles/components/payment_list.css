@@ -1,0 +1,28 @@
+.payment-list { padding: 16px 10px 10px; }
+.payment-list .money { padding: 0 8px 12px; }
+.payment-list .money strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--green); }
+.payment-list progress { width: 100%; height: 8px; margin-top: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--wall); }
+.payment-list progress::-webkit-progress-bar { background: var(--wall); }
+.payment-list progress::-webkit-progress-value { background: var(--green); }
+.payment-list progress::-moz-progress-bar { background: var(--green); }
+
+.payment-list button {
+  display: grid; grid-template-columns: 1fr auto; gap: 0 8px; width: 100%;
+  padding: 9px 8px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left;
+}
+.payment-list button:hover { background: var(--sheet-quiet); }
+.payment-list button[aria-pressed="true"] { background: var(--ink); color: #fff; border-radius: var(--corner); }
+.payment-list .name { font-weight: 600; }
+
+.status { font-size: var(--text-small); font-weight: 600; color: var(--ink-soft); }
+.status::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px;
+  border: 2px solid currentColor; border-radius: 50%;
+}
+.status.paid { color: var(--green); }
+.status.paid::before { background: currentColor; }
+.status.needs_owner { color: #7a5200; }
+.status.needs_owner::before { background: var(--marigold); border-color: var(--marigold); border-radius: 2px; }
+.status.stopped::before { height: 3px; border-width: 0; background: currentColor; border-radius: 0; vertical-align: middle; }
+button[aria-pressed="true"] .status { color: #fff; }
+button[aria-pressed="true"] .status.paid::before { background: #7fd3a7; border-color: #7fd3a7; }

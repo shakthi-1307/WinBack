@@ -1,0 +1,28 @@
+.page-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+  padding: 12px clamp(12px, 2.5vw, 32px);
+  background: var(--sheet);
+}
+.page-header h1 { font-size: 1.6rem; }
+.page-header .shop { color: var(--ink-soft); font-size: var(--text-small); }
+
+.page-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.page-tabs button {
+  min-height: 44px; padding: 6px 14px; border: 0; background: none;
+  border-bottom: 3px solid transparent; font-weight: 600; color: var(--ink-soft);
+}
+.page-tabs button[aria-current="page"] { color: var(--ink); border-color: var(--red); }
+
+.day-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+
+.today-sheet {
+  width: 82px; overflow: hidden; text-align: center; line-height: 1.15;
+  border: 1.5px solid var(--ink); border-radius: var(--corner); background: var(--sheet);
+}
+.today-sheet .month { background: var(--red); color: #fff; font-size: 0.8125rem; font-weight: 600; padding: 2px 0; }
+.today-sheet .number { font-size: 1.85rem; font-weight: 800; }
+.today-sheet .weekday { font-size: 0.8125rem; padding-bottom: 3px; }
+.today-sheet.new-day .number { animation: new-sheet 260ms ease-out; }
+@keyframes new-sheet { from { transform: translateY(-60%); opacity: 0; } }
+
+.connections { width: 100%; font-size: var(--text-small); color: var(--ink-soft); }

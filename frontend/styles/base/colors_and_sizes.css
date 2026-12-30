@@ -1,0 +1,27 @@
+/* A shop's wall calendar: white sheets, navy ink, red for Sundays,
+   green for money received, marigold for anything that needs you. */
+:root {
+  color-scheme: light;
+
+  --wall: #dfe8e4;
+  --sheet: #ffffff;
+  --sheet-quiet: #f3f7f5;
+  --ink: #1a2847;
+  --ink-soft: #4d5a75;
+  --line: #c9d5d0;
+
+  --red: #b92b27;
+  --red-soft: #fbe9e7;
+  --green: #1c6b48;
+  --green-soft: #dff1e7;
+  --marigold: #f1b02e;
+  --marigold-soft: #fdf1d3;
+
+  --font: "Mukta", "Nirmala UI", "Noto Sans", system-ui, sans-serif;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-large: 1.25rem;
+  --text-title: 1.75rem;
+
+  --corner: 6px;
+}

@@ -1,0 +1,13 @@
+.results { padding: 22px; overflow-x: auto; }
+.results table { width: 100%; border-collapse: collapse; }
+.results caption { text-align: left; font-weight: 600; margin-bottom: 10px; }
+.results th, .results td { padding: 12px 14px 12px 0; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+.results thead th { border-top: 0; color: var(--ink-soft); font-size: var(--text-small); vertical-align: bottom; }
+.results tbody th { min-width: 150px; }
+.results td { font-variant-numeric: tabular-nums; }
+.results .bar { display: block; height: 10px; margin-top: 5px; min-width: 2px; background: #8a97ad; border-radius: 2px; }
+.results .bar-space { min-width: 130px; }
+.results .winback { font-weight: 800; }
+.results .winback .bar { background: var(--green); }
+.results-meaning { margin-top: 24px; }
+.results-meaning p { max-width: 65ch; margin-top: 8px; }

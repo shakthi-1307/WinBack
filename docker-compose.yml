@@ -1,0 +1,14 @@
+# One command to a running dashboard:  docker compose up
+services:
+  winback:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - winback-storage:/app/storage
+
+volumes:
+  winback-storage:

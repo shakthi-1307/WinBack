@@ -1,0 +1,28 @@
+.plan-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 18px; }
+.plan-calendar .weekday { font-size: 0.8125rem; font-weight: 600; text-align: center; color: var(--ink-soft); }
+.plan-calendar .weekday.sunday, .plan-calendar .sunday .number { color: var(--red); }
+
+.plan-calendar .day {
+  min-height: 62px; padding: 4px 6px; border: 1.5px solid var(--line);
+  border-radius: 4px; background: var(--sheet); line-height: 1.2;
+}
+.plan-calendar .number { font-weight: 800; font-size: 1.05rem; }
+.plan-calendar .month { font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); }
+.plan-calendar .mark { display: block; margin-top: 4px; font-size: 0.8125rem; font-weight: 600; }
+.plan-calendar .past { background: var(--sheet-quiet); }
+.plan-calendar .past .number { opacity: 0.75; }
+.plan-calendar .today { border: 2.5px solid var(--ink); }
+
+.plan-calendar .has-failed, .plan-calendar .has-declined { background: var(--red-soft); border-color: #e3b5b1; }
+.plan-calendar .has-failed .mark, .plan-calendar .has-declined .mark { color: #98201c; }
+.plan-calendar .has-retry, .plan-calendar .has-message { background: var(--ink); border-color: var(--ink); }
+.plan-calendar .has-retry *, .plan-calendar .has-message * { color: #fff !important; }
+.plan-calendar .has-paid { background: var(--green); border-color: var(--green); }
+.plan-calendar .has-paid * { color: #fff !important; opacity: 1; }
+.plan-calendar .today.has-failed, .plan-calendar .today.has-declined { border-color: var(--ink); }
+
+@media (max-width: 480px) {
+  .plan-calendar { gap: 3px; }
+  .plan-calendar .day { padding: 3px; min-height: 56px; }
+  .plan-calendar .mark { font-size: 0.6875rem; overflow-wrap: anywhere; }
+}

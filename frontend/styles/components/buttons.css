@@ -1,0 +1,21 @@
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.button {
+  min-height: 44px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--sheet);
+  font-weight: 600;
+}
+.button:hover:not(:disabled) { background: var(--sheet-quiet); }
+.button.main { background: var(--ink); color: #fff; }
+.button.main:hover:not(:disabled) { background: #2b3c66; }
+.button.pay { background: var(--green); border-color: var(--green); color: #fff; }
+.button.pay:hover:not(:disabled) { background: #15553a; }
+
+.text-button {
+  min-height: 44px; padding: 7px 6px; border: 0; background: none;
+  text-decoration: underline; text-underline-offset: 3px;
+}
