@@ -80,6 +80,14 @@ def _handle_refusal(session: RecoverySession, case: PaymentCase,
 
 def _run_charge(session: RecoverySession, case: PaymentCase, plan: PlannedAction,
                 tools: RecoveryTools) -> None:
+    if case.unclear_replies > 0:
+        # The customer wrote something we didn't understand, and hasn't answered
+        # our question. It may have been "I already paid", so a person looks first.
+        note = "The customer's last reply wasn't clear, so please read it before charging."
+        case.put_on_hold(HoldReason.OWNER_REVIEW, note)
+        session.log(case.payment.id, ev.ON_HOLD, "Waiting for you", note)
+        return
+
     verdict = tools.policy.check(plan, case.payment, case.customer, case.state)
     if not verdict.approved:
         _handle_refusal(session, case, plan, verdict.rule, verdict.reason)

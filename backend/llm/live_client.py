@@ -27,9 +27,11 @@ from typing import Any
 
 from backend.config.env_file_loader import ensure_loaded
 from backend.llm.client_interface import Usage
+from backend.llm.retired_models import current_model
 
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_MODEL = "llama-3.1-8b-instant"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+"""The best reader of customer replies: see docs/reply_reading_results.md."""
 TIMEOUT_SECONDS = 30
 CIRCUIT_TRIPS_AFTER = 3
 CIRCUIT_RETRY_AFTER_SECONDS = 60
@@ -42,12 +44,15 @@ class LiveClient:
     def __init__(self, model: str | None = None,
                  timeout_seconds: float = TIMEOUT_SECONDS) -> None:
         ensure_loaded()
-        self.model = model or os.environ.get("WINBACK_MODEL", DEFAULT_MODEL)
-        self.base_url = os.environ.get("WINBACK_BASE_URL", DEFAULT_BASE_URL)
+        self.base_url = os.environ.get("WINBACK_BASE_URL") or DEFAULT_BASE_URL
+        self.model = current_model(
+            model or os.environ.get("WINBACK_MODEL") or DEFAULT_MODEL, self.base_url)
         self.api_key = os.environ["WINBACK_API_KEY"]
         self.usage = Usage()
         self.timeout_seconds = timeout_seconds
         self._circuit_opened_at = 0.0
+        self.retry_after_seconds: float | None = None
+        """How long the provider asked us to wait, after a rate limit."""
 
     # -- the one place a model failure is turned into a shrug ----------
 
@@ -61,6 +66,11 @@ class LiveClient:
         return {}
 
     def _record_success(self) -> None:
+        self.usage.consecutive_failures = 0
+        self.usage.circuit_open = False
+
+    def close_circuit(self) -> None:
+        """For callers that do their own waiting between tries."""
         self.usage.consecutive_failures = 0
         self.usage.circuit_open = False
 
@@ -97,6 +107,7 @@ class LiveClient:
         )
 
         self.usage.calls += 1
+        self.retry_after_seconds = None
 
         try:
             with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
@@ -106,6 +117,10 @@ class LiveClient:
             # key, a decommissioned model, a rate limit. Keep it: a useless
             # error message costs more debugging time than the outage.
             detail = ""
+            try:
+                self.retry_after_seconds = float((error.headers or {}).get("retry-after"))
+            except (TypeError, ValueError):
+                pass  # not a rate limit, or no waiting time was given
             try:
                 detail = json.loads(error.read() or b"{}").get("error", {}).get("message", "")
             except Exception:

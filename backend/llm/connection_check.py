@@ -14,6 +14,7 @@ import sys
 from backend.config.env_file_loader import ensure_loaded
 from backend.config.secret_masking import mask
 from backend.llm.live_client import DEFAULT_BASE_URL, DEFAULT_MODEL, LiveClient
+from backend.llm.retired_models import current_model
 
 HINTS = {
     401: "The API key is wrong, revoked, or from a different provider.",
@@ -31,7 +32,12 @@ def main() -> int:
 
     print("model connection check")
     print(f"  endpoint  {os.environ.get('WINBACK_BASE_URL', DEFAULT_BASE_URL)}")
-    print(f"  model     {os.environ.get('WINBACK_MODEL', DEFAULT_MODEL)}")
+    base_url = os.environ.get("WINBACK_BASE_URL") or DEFAULT_BASE_URL
+    asked_for = os.environ.get("WINBACK_MODEL") or DEFAULT_MODEL
+    used = current_model(asked_for, base_url)
+    print(f"  model     {used}")
+    if used != asked_for:
+        print(f"            {asked_for} is no longer available, so this replaces it.")
     print(f"  key       {mask(key) if key else '— not set'}")
     print()
 

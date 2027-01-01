@@ -35,5 +35,5 @@ def app_settings() -> AppSettings:
     return AppSettings(
         database_path=Path(os.environ.get("WINBACK_DATABASE_PATH") or DEFAULT_DATABASE),
         secure_cookies=os.environ.get("WINBACK_SECURE_COOKIES", "").strip() == "1",
-        ai_calls_per_day=_positive_int("WINBACK_AI_CALLS_PER_DAY", 300),
+        ai_calls_per_day=_positive_int("WINBACK_AI_CALLS_PER_DAY", 90),
     )

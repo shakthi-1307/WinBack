@@ -32,6 +32,15 @@ def _ai_client() -> LLMClient | None:
                               app_settings().ai_calls_per_day)
 
 
+def ai_status() -> str:
+    """'off', 'working' or 'not_answering'. A key alone doesn't prove the AI
+    works, so this looks at how the latest call went."""
+    client = _ai_client()
+    if client is None:
+        return "off"
+    return "not_answering" if client.usage.consecutive_failures else "working"
+
+
 @lru_cache(maxsize=1)
 def _gateway() -> Gateway:
     """Razorpay TEST mode when keys are set (live keys are refused), otherwise

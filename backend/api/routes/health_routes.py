@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from backend.config.config_report import gateway_is_live, model_is_live
+from backend.api.app_services import ai_status
+from backend.config.config_report import gateway_is_live
 
 router = APIRouter(prefix="/api/health", tags=["health"])
 
@@ -13,6 +14,6 @@ router = APIRouter(prefix="/api/health", tags=["health"])
 def health() -> dict:
     return {
         "ok": True,
-        "ai_connected": model_is_live(),
+        "ai": ai_status(),
         "razorpay_test_mode_connected": gateway_is_live(),
     }

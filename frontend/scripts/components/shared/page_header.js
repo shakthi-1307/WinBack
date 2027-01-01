@@ -8,13 +8,17 @@ const TABS = [
   ["results", "Does it work?"],
 ];
 
+const AI_STATUS = {
+  off: "No AI key is set, so replies are read with simple keywords.",
+  working: "AI is connected.",
+  not_answering: "The AI isn’t answering, so replies are read with simple keywords.",
+};
+
 let shownDay = null;
 
 function connections(health) {
   if (!health) return "";
-  const ai = health.ai_connected
-    ? "AI is connected."
-    : "No AI key is set, so replies are read with simple keywords.";
+  const ai = AI_STATUS[health.ai];
   const gateway = health.razorpay_test_mode_connected
     ? "Razorpay test mode is connected."
     : "Payments are pretend.";

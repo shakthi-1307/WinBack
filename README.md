@@ -319,8 +319,10 @@ Honest weaknesses, stated before anyone has to find them:
 
 - **On this batch the model tier adds almost nothing:** 187 recovered against 186 for rules
   alone. Measured against the offline stub; unverified against a live model.
-- **Reply reading has not been measured yet.** It has unit tests, not an accuracy score. A
-  labelled set of real-looking replies, with the keyword reader as the baseline, comes next.
+- **Reply reading is good, not perfect.** The best model still made 5 harmful mistakes in 89
+  replies, such as reading _"saturday pls"_ as Thursday. Without AI, only 35% of the replies
+  are understood.
+- **The test replies were written for this project,** not taken from real customers.
 - **The chat's customers and bank are pretend.** The dashboard's demo bank simply says yes
   from a fixed day. It shows the behaviour; it is not evidence of money recovered.
 - **Messages go to the demo chat only.** WhatsApp, SMS and email are not connected.
@@ -394,6 +396,29 @@ the same FastAPI process.
 4. The safety rules check it on the day it runs.
 5. The AI may reword the answer, but code fills in the amount and date, and wording with a
    number, a link or a money promise is thrown away.
+
+### How well does it understand replies?
+
+```
+python -m backend.reply_evaluation.run_reply_test
+```
+
+| Reader              | Understood correctly | Harmful mistakes |
+| ------------------- | -------------------- | ---------------- |
+| Simple keywords     | 31 of 89 (35%)       | 13               |
+| gpt-oss-20b         | 57 of 89 (64%)       | 3                |
+| **gpt-oss-120b**    | **81 of 89 (91%)**   | 5                |
+
+Measured on 1 January 2027. With 89 replies, the true accuracy of the best model is likely
+between 83% and 95%. **Harmful** mistakes could charge someone who didn't agree, charge on
+the wrong day, or keep messaging someone who said stop. Every mistake is listed in
+[`docs/reply_reading_results.md`](docs/reply_reading_results.md).
+
+Each reader gets the same replies in English, Tamil and Hindi. The labels are in
+[`labelled_replies.csv`](backend/reply_evaluation/labelled_replies.csv).
+
+An unclear reply can never lead to a charge. Winback asks the customer, and if they don't
+answer before the retry day, the owner has to look first.
 
 ---
 

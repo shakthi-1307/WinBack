@@ -39,7 +39,8 @@ function describeNewDay(before, after) {
 
 async function changePayment(request) {
   const payment = await request;
-  updateState({ payment, overview: await api.overview(), announcement: "" });
+  const [overview, health] = await Promise.all([api.overview(), api.health()]);
+  updateState({ payment, overview, health, announcement: "" });
 }
 
 export const actions = {

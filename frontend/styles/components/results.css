@@ -11,3 +11,4 @@
 .results .winback .bar { background: var(--green); }
 .results-meaning { margin-top: 24px; }
 .results-meaning p { max-width: 65ch; margin-top: 8px; }
+.results-meaning .results { margin-top: 16px; }

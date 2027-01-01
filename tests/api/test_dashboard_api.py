@@ -124,4 +124,4 @@ def test_the_page_and_its_files_are_served(visitor):
 
 def test_health_never_reveals_keys(visitor):
     assert visitor.get("/api/health").json() == {
-        "ok": True, "ai_connected": False, "razorpay_test_mode_connected": False}
+        "ok": True, "ai": "off", "razorpay_test_mode_connected": False}

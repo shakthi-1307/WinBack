@@ -121,3 +121,22 @@ def test_the_daily_limit_behaves_like_an_outage():
 
     limited = DailyLimitedClient(FakeAI({"ok": True}), calls_per_day=2)
     assert [limited.complete_json("", "", []) for _ in range(3)] == [{"ok": True}, {"ok": True}, {}]
+
+
+def test_a_retired_model_is_replaced_on_groq_only(monkeypatch):
+    from backend.llm.live_client import LiveClient
+
+    monkeypatch.setenv("WINBACK_API_KEY", "k")
+    monkeypatch.setenv("WINBACK_MODEL", "llama-3.1-8b-instant")
+    monkeypatch.setenv("WINBACK_BASE_URL", "https://api.groq.com/openai/v1")
+    assert LiveClient().model == "openai/gpt-oss-120b"
+    monkeypatch.setenv("WINBACK_BASE_URL", "http://localhost:1234/v1")
+    assert LiveClient().model == "llama-3.1-8b-instant"
+
+
+def test_the_waiting_time_of_a_rate_limit_is_kept(client, monkeypatch):
+    error = http_error(429)
+    error.headers = {"retry-after": "17"}
+    fail_with(monkeypatch, error)
+    client.complete_json("s", "u", [])
+    assert client.retry_after_seconds == 17

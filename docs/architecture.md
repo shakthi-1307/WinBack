@@ -326,6 +326,7 @@ backend/
   security/              attack patterns, screening, wrapping
   ledger/                event types, event store, replay
   evaluation/            harness, scoring, sensitivity, dashboard comparison
+  reply_evaluation/      labelled replies, and the test that scores each reader
   attacks/               model, policy, execution and chat attacks
   data/                  the generated batch of 400 payments
   config/                .env loading, settings, credential rules
@@ -380,7 +381,8 @@ customer patience.
   recorded as unavailable rather than faked.
 - **The 30-day month is a simplification.** Real payday alignment needs a real calendar,
   including weekends and bank holidays.
-- **Reply reading is not measured yet.** It has tests, not an accuracy score.
+- **Reply reading is only measured on replies written for the test.** See
+  [`reply_reading_results.md`](reply_reading_results.md).
 - **The cost model is a guess** — ₹2 per charge attempt, ₹0.30 per message.
   Directionally right, not measured.
 - **Winback is disciplined about charges and not yet disciplined about contact.** It

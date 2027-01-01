@@ -57,7 +57,7 @@ export function customerChat(state) {
         <div class="suggestions">${suggestions}</div>
         <div class="write">
           <input id="reply-text" name="reply" maxlength="500" autocomplete="off"
-            placeholder="${health?.ai_connected ? "Any language is fine" : "Write a reply"}" value="${safe(draft)}" ${off} />
+            placeholder="${health?.ai === "working" ? "Any language is fine" : "Write a reply"}" value="${safe(draft)}" ${off} />
           <button class="button main" ${off}>Send</button>
         </div>
       </form>

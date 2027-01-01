@@ -1,6 +1,7 @@
 // WinBack compared with simple retrying, on 400 made-up payments.
 
 import { safe } from "../../helpers/safe_text.js";
+import { replyReadingResults } from "./reply_reading_results.js";
 
 const number = new Intl.NumberFormat("en-IN");
 
@@ -41,7 +42,8 @@ export function resultsPage(state) {
         <p>The payments and the bank’s answers are made up. The bank’s behaviour is fixed in a
            published file that every method shares, and WinBack never gets to see it.</p>
         <p>It shows that choosing the right day and the right action beats blind retrying in this
-           simulation. It doesn’t include customer replies, and it is not a promise about real customers.</p>
+           simulation. It doesn’t include customer replies, which are measured separately below, and it is not a promise about real customers.</p>
       </section>
+      ${replyReadingResults(results.reply_reading)}
     </div>`;
 }

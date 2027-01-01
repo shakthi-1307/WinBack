@@ -144,3 +144,21 @@ def test_nothing_happens_while_paused():
         shop.next_days()
     with pytest.raises(RecoveryError):
         shop.reply("rahul", "ok")
+
+
+@pytest.mark.parametrize("text", ["blah blah", "I'll pay later"])
+def test_an_unanswered_question_stops_the_charge(text):
+    """The unclear reply may have meant "I already paid"."""
+    shop = Shop()
+    shop.reply("rahul", text)
+    shop.next_days(3)
+    assert shop.charges_for("rahul") == []
+    assert shop.case("rahul").status.value == "needs_owner"
+
+
+def test_answering_the_question_lets_the_charge_go_ahead():
+    shop = Shop()
+    shop.reply("rahul", "blah blah")
+    shop.reply("rahul", "try on the 6th")
+    shop.next_days(6)
+    assert shop.case("rahul").status.value == "paid"
